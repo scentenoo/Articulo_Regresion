@@ -3,9 +3,7 @@ faltan <- paquetes[!sapply(paquetes, requireNamespace, quietly = TRUE)]
 if (length(faltan) > 0) install.packages(faltan, repos = "https://cloud.r-project.org")
 library(readxl)
 
-# -----------------------------------------------------------------------------
 url <- "https://github.com/scentenoo/Articulo_regresion/raw/main/datos.xlsx"
-# Usa la copia local si existe; si no, la descarga del repositorio
 if (file.exists("datos.xlsx")) {
   archivo <- "datos.xlsx"
 } else {
@@ -40,12 +38,10 @@ round(t(sapply(datos[, c("QR_PRO", predictores)], resumen)), 2)
 c(en_100_pct  = round(100 * mean(datos$QR_PRO == 100), 2),
   mayor_95_pct = round(100 * mean(datos$QR_PRO >= 95), 2))
 
-
 round(100 * prop.table(table(datos$GENDER)), 1)
 round(100 * prop.table(table(datos$SCHOOL_NAT)), 1)
 round(100 * prop.table(table(datos$STRATUM)), 1)
 sort(table(datos$ACADEMIC_PROGRAM), decreasing = TRUE)
-
 
 aggregate(QR_PRO ~ GENDER,     data = datos, FUN = function(x) round(c(media = mean(x), mediana = median(x), de = sd(x)), 2))
 aggregate(QR_PRO ~ SCHOOL_NAT, data = datos, FUN = function(x) round(c(media = mean(x), mediana = median(x), de = sd(x)), 2))
